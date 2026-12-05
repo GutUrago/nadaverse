@@ -158,9 +158,9 @@ search_catalog <- function(catalog,
     if (!is.null(val)) {
       if (!is.null(validators[[arg_name]])) validators[[arg_name]](val)
       query_name <- if (arg_name == "keyword") "sk" else arg_name
-      multi <- if (arg_name == "country") "pipe" else "comma"
-      param <- set_names(list(val), query_name)
-      req <- httr2::req_url_query(req, !!!param, .multi = multi)
+      sep <- if (arg_name == "country") "|" else ","
+      param <- set_names(list(paste(val, collapse = sep)), query_name)
+      req <- httr2::req_url_query(req, !!!param)
     }
   }
 
